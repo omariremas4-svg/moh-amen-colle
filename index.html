@@ -3,442 +3,268 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MOH AMEN COLLECTIONS | مجموعة محمد أمين للعبايات العربيه الفاخره</title>
+  <title>MOH AMEN COLLECTIONS</title>
   <style>
     :root {
-      --bg-light: #fcf9f6;
-      --bg-soft: #f2e8e4;
-      --gold: #b8924a;
-      --gold-soft: #efe3ca;
-      --card: rgba(255, 255, 255, 0.95);
+      --bg: #fcf9f6;
+      --card: #ffffff;
       --ink: #24191e;
       --muted: #6f5e65;
-      --soft: #f6efec;
       --accent: #6d2238;
-      --ok: #1b7a43;
+      --gold: #b8924a;
+      --soft: #f6efec;
     }
-
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: linear-gradient(160deg, var(--bg-light) 0%, var(--bg-soft) 55%, #ebe0dc 100%);
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    .bg-collage {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      opacity: 0.09;
-      filter: blur(2px) saturate(0.55) brightness(1.15);
-      pointer-events: none;
-    }
-    .bg-collage img { width: 100%; height: 100%; object-fit: cover; }
-
-    .bg-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background: radial-gradient(circle at top center, rgba(184,146,74,0.14), transparent 58%),
-                  linear-gradient(180deg, rgba(252,249,246,0.75) 0%, rgba(242,232,228,0.88) 100%);
-      pointer-events: none;
-    }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
 
     header {
       position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 44px 18px 34px;
-      border-bottom: 1px solid rgba(184, 146, 74, 0.4);
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(6px);
       overflow: hidden;
+      text-align: center;
+      padding: 36px 16px;
+      background: #fff;
+      border-bottom: 1px solid rgba(184, 146, 74, 0.45);
     }
-    .header-roses {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .header-rose {
+    .header-roses { position: absolute; inset: 0; pointer-events: none; }
+    .rose {
       position: absolute;
       border-radius: 55% 15% 55% 45%;
-      opacity: 0.6;
-      animation: roseFloat 5.5s ease-in-out infinite;
+      opacity: 0.55;
+      animation: floatRose 5s ease-in-out infinite;
     }
-    .header-rose.r1 { background: radial-gradient(circle at 30% 30%, #ffd9e2, #c95f7a); }
-    .header-rose.r2 { background: radial-gradient(circle at 30% 30%, #fff0c2, #c9963a); }
-    .header-rose.r3 { background: radial-gradient(circle at 30% 30%, #e7a0b0, #6d2238); }
-    @keyframes roseFloat {
-      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)) scale(1); }
-      50%      { transform: translateY(-7px) rotate(calc(var(--rot, 0deg) + 14deg)) scale(1.07); }
+    @keyframes floatRose {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(12deg); }
     }
-    header h1 {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-size: 36px;
-      font-weight: 900;
-      letter-spacing: 3.5px;
-      color: var(--accent);
-      direction: ltr;
-    }
-    header .tagline {
-      position: relative;
-      z-index: 1;
-      margin-top: 10px;
-      color: var(--ink);
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.5;
-    }
+    header h1, header p { position: relative; z-index: 1; margin: 0; }
+    header h1 { color: var(--accent); font-size: 32px; letter-spacing: 3px; direction: ltr; }
+    header p { margin-top: 8px; font-weight: 700; font-size: 18px; }
 
-    .toolbar {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 18px auto 0;
+    .bar {
+      max-width: 1180px;
+      margin: 16px auto 0;
       padding: 0 16px;
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
     }
-    .toolbar input, .toolbar select {
-      width: auto;
-      min-width: 200px;
-      margin: 0;
-      background: rgba(255,255,255,0.95);
-    }
-    .count-badge { display: none; }
-    .btn-reviews {
-      width: auto;
-      margin: 0;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      border: 1px solid rgba(184,146,74,0.45);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 18px auto 48px;
-      padding: 0 16px;
-      display: grid;
-      gap: 22px;
-      grid-template-columns: 1fr;
-    }
-    .container.has-cart { grid-template-columns: 1.55fr 1fr; }
-    @media (max-width: 860px) {
-      .container, .container.has-cart { grid-template-columns: 1fr; }
-      header h1 { font-size: 26px; letter-spacing: 2px; }
-      header .tagline { font-size: 16px; }
-      .toolbar input, .toolbar select { width: 100%; }
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .card, .cart, .reviews-section {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 16px;
-      border: 1px solid rgba(184, 146, 74, 0.35);
-      box-shadow: 0 10px 28px rgba(109, 34, 56, 0.08);
-    }
-
-    .prod-img {
-      width: 100%;
-      height: 290px;
-      object-fit: cover;
-      border-radius: 13px;
-      background: var(--soft);
-      margin-bottom: 12px;
-      display: block;
-    }
-    .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .price { color: var(--accent); font-weight: 800; font-size: 16px; white-space: nowrap; }
-    .fabric-badge {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: var(--gold-soft);
-      color: #4f3812;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .pieces {
-      background: var(--soft);
-      font-size: 12px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      margin: 8px 0;
-      line-height: 1.5;
-      border-right: 3px solid var(--gold);
-    }
-    label.field { display: block; font-size: 12px; color: var(--muted); margin-top: 8px; font-weight: 600; }
-
-    select, input, button {
-      width: 100%;
+    .bar input, .bar select {
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid #dfd2d6;
-      margin-top: 5px;
+      background: #fff;
+      font-size: 14px;
+      min-width: 200px;
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 16px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1fr;
+    }
+    .layout.has-cart { grid-template-columns: 1.7fr 1fr; }
+    @media (max-width: 900px) { .layout, .layout.has-cart { grid-template-columns: 1fr; } }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .card, .cart {
+      background: var(--card);
+      border: 1px solid rgba(184, 146, 74, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 6px 20px rgba(109, 34, 56, 0.06);
+    }
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--soft);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .price { color: var(--accent); font-weight: 800; white-space: nowrap; }
+    .meta { font-size: 12px; color: var(--muted); margin: 6px 0; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-top: 8px; font-weight: 600; }
+    input, select, button {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #dfd2d6;
+      margin-top: 4px;
       font-size: 14px;
       background: #fff;
       color: var(--ink);
     }
     button {
-      background: linear-gradient(135deg, var(--accent) 0%, #4b1425 100%);
+      background: var(--accent);
       color: #fff;
-      border: 1px solid rgba(184,146,74,0.45);
+      border: 0;
       font-weight: 700;
       cursor: pointer;
       margin-top: 10px;
     }
 
-    .cart { display: none; align-self: start; position: sticky; top: 16px; }
+    .cart { display: none; align-self: start; position: sticky; top: 14px; }
     .cart.show { display: block; }
-    .cart h3, .reviews-section h2 { margin-top: 0; color: var(--accent); }
-    .item {
+    .cart h3 { margin: 0 0 10px; color: var(--accent); }
+    .cart-item {
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 0;
+      padding: 8px 0;
       border-bottom: 1px dashed #e3d6da;
       font-size: 13px;
-      line-height: 1.5;
     }
-    .item-thumb {
-      width: 56px;
-      height: 70px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: var(--soft);
-      flex-shrink: 0;
-    }
-    .btn-del {
-      width: auto;
-      padding: 6px 10px;
-      background: #f2e8eb;
-      color: #4a2d35;
-      border: 0;
-      align-self: center;
-      margin-top: 0;
-      font-size: 12px;
-    }
-
-    .promo-box {
-      background: var(--gold-soft);
-      border: 1px solid rgba(184,146,74,0.55);
-      border-radius: 12px;
-      padding: 10px;
-      margin: 12px 0;
-      font-size: 13px;
-    }
-    .promo-box label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; }
-    .promo-box input[type="checkbox"] { width: auto; margin: 0; }
-    .promo-tag {
-      display: none;
-      margin-top: 6px;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .promo-tag.show { display: block; }
-
-    .policy-box {
-      background: #fdf6f0;
-      border: 1px solid rgba(184,146,74,0.65);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin: 10px 0;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    .total {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 10px 0;
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid #e6d8dc;
-      padding-top: 10px;
-      color: var(--accent);
-    }
-    .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
-
-    .summary-box {
-      display: none;
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #fdfaf5;
-      border: 1px solid var(--gold);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-    .summary-box.show { display: block; }
-    .summary-box h4 { margin: 0 0 6px; color: var(--accent); }
-    .delivery-badge {
-      display: inline-block;
-      margin-top: 6px;
-      background: #e9f6ee;
-      color: var(--ok);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    .reviews-wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 0 auto 54px;
-      padding: 0 16px;
-    }
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .review-card {
-      background: #fff;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #e6d8dc;
-    }
-    .review-card img {
-      width: 100%;
-      height: 195px;
-      object-fit: cover;
-      background: var(--soft);
-      display: block;
-    }
-    .review-body { padding: 11px; font-size: 12.5px; line-height: 1.5; }
-    .stars { color: #c99222; font-size: 13px; margin-bottom: 4px; }
+    .btn-del { width: auto; margin: 0; padding: 6px 10px; background: #f2e8eb; color: #4a2d35; font-size: 12px; }
+    .total { display: flex; justify-content: space-between; font-weight: 800; font-size: 17px; color: var(--accent); margin: 12px 0 8px; }
+    .policy { background: #fdf6f0; border: 1px solid rgba(184,146,74,0.6); border-radius: 10px; padding: 9px; font-size: 12px; font-weight: 700; margin: 10px 0; }
+    .promo { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin: 10px 0; }
+    .promo input { width: auto; margin: 0; }
   </style>
 </head>
 <body>
-
-  <div class="bg-collage" aria-hidden="true">
-    <img src="abaya1.jpg" alt="" onerror="this.style.display='none'" />
-    <img src="abaya2.jpg" alt="" onerror="this.style.display='none'" />
-    <img src="abaya3.jpg" alt="" onerror="this.style.display='none'" />
-    <img src="abaya4.jpg" alt="" onerror="this.style.display='none'" />
-  </div>
-  <div class="bg-overlay" aria-hidden="true"></div>
-
   <header>
-    <div class="header-roses" id="headerRoses" aria-hidden="true"></div>
+    <div class="header-roses" id="roses"></div>
     <h1>MOH AMEN COLLECTIONS</h1>
-    <div class="tagline">مجموعة محمد أمين للعبايات العربيه الفاخره</div>
+    <p>مجموعة محمد أمين للعبايات العربية الفاخرة</p>
   </header>
 
-  <div class="toolbar">
-    <div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;">
-      <input id="searchInput" type="search" placeholder="ابحثي عن موديل أو قماش..." oninput="renderProducts()" />
-      <select id="colorFilter" onchange="renderProducts()">
-        <option value="all">كل الألوان</option>
-        <option value="أسود">أسود</option>
-        <option value="كحلي">كحلي</option>
-        <option value="بني">بني</option>
-        <option value="خمري">خمري</option>
-        <option value="باتينجاني">باتينجاني</option>
-      </select>
-    </div>
-    <button class="btn-reviews" onclick="document.getElementById('reviewsSection').scrollIntoView({behavior:'smooth'})">
-      آراء الزبائن (20) ★
-    </button>
-    <div class="count-badge" id="productsCount"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="ابحثي عن موديل أو قماش..." oninput="drawProducts()" />
+    <select id="colorFilter" onchange="drawProducts()">
+      <option value="all">كل الألوان</option>
+      <option value="أسود">أسود</option>
+      <option value="كحلي">كحلي</option>
+      <option value="بني">بني</option>
+      <option value="خمري">خمري</option>
+      <option value="باتينجاني">باتينجاني</option>
+    </select>
   </div>
 
-  <main class="container" id="mainLayout">
-    <section class="grid" id="products"></section>
+  <main class="layout" id="layout">
+    <section class="grid" id="grid"></section>
 
-    <aside class="cart" id="cartBox">
+    <aside class="cart" id="cart">
       <h3>سلة المشتريات</h3>
       <div id="cartItems"></div>
 
-      <div class="promo-box">
-        <label>
-          <input type="checkbox" id="firstOrderDiscount" onchange="renderCart(); updateSummaryBox();" />
-          هذا أول طلب لي (عرض خاص لأول مرة)
-        </label>
-        <div class="promo-tag" id="promoTag">✓ عرض أول طلب (يُؤكد على واتساب)</div>
-      </div>
+      <label class="promo">
+        <input type="checkbox" id="firstOrder" onchange="drawCart()" />
+        هذا أول طلب لي (عرض خاص لأول مرة)
+      </label>
 
-      <div class="policy-box">
-        ✓ في خدمة معاينة وقياس، وفي حال الرفض يتم دفع أجور 3 دنانير للمندوب.
-      </div>
+      <div class="policy">✓ في خدمة معاينة وقياس، وفي حال الرفض يتم دفع أجور 3 دنانير للمندوب.</div>
+      <div class="total"><span>الإجمالي</span><span id="total">0.00 د.أ</span></div>
 
-      <div class="total"><span>الإجمالي</span><span id="totalPrice">0.00 د.أ</span></div>
-      <div class="note">التوصيل خلال يومين عمل (الرسوم تُحدد عند التأكيد على واتساب).</div>
-
-      <hr style="border:0;border-top:1px solid #eadce0;margin:14px 0" />
-      <h4 style="margin:0 0 6px;color:var(--accent);">بيانات الطلب</h4>
-      <input id="custName" placeholder="الاسم الكامل *" oninput="updateSummaryBox()" required />
-      <input id="custPhone" placeholder="رقم الموبايل (مثال: 079xxxxxxx) *" oninput="updateSummaryBox()" required />
-      <input id="custArea" placeholder="المدينة / المنطقة والعنوان *" oninput="updateSummaryBox()" required />
-
-      <div class="summary-box" id="summaryBox"></div>
-
-      <button onclick="sendWhatsApp()">إرسال الطلب عبر واتساب</button>
+      <input id="name" placeholder="الاسم الكامل *" />
+      <input id="phone" placeholder="رقم الموبايل (مثال: 079xxxxxxx) *" />
+      <input id="area" placeholder="المدينة / المنطقة والعنوان *" />
+      <button onclick="sendWA()">إرسال الطلب عبر واتساب</button>
     </aside>
   </main>
 
-  <section class="reviews-wrap" id="reviewsSection">
-    <div class="reviews-section">
-      <h2>آراء الزبائن وصور من الواقع ★</h2>
-      <div class="note">ارفعي صور الزبائن بأسماء review1.jpg إلى review20.jpg لتظهر في البطاقات مباشرة.</div>
-      <div class="reviews-grid" id="reviewsGrid"></div>
-    </div>
-  </section>
-
   <script>
-    const WHATSAPP_NUMBER = "962775197289";
-    const SITE_BASE_URL = "https://omariremas4-svg.github.io/velora-boutique/";
-    const FIRST_ORDER_BADGE = "عرض أول طلب (يُؤكد على واتساب)";
-    const DELIVERY_TEXT = "التوصيل خلال يومين عمل";
-    const INSPECTION_POLICY = "في خدمة معاينة وقياس، وفي حال الرفض يتم دفع أجور 3 دنانير للمندوب.";
-    const TOTAL_PRODUCTS = 50;
+    const WA_PHONE = "962775197289";
+    const SITE_URL = "https://omariremas4-svg.github.io/moh-amen-colle/";
+
+    const namedAbayas = {
+      1:  { name: "مكس بني", price: 38, fabric: "باربي ملكي", colors: ["بني", "باتينجاني"] },
+      2:  { name: "مكس اسود", price: 38, fabric: "باربي ملكي", colors: ["أسود", "باتينجاني"] },
+      3:  { name: "مكس باتينجاني", price: 39, fabric: "باربي ملكي", colors: ["باتينجاني", "أسود"] },
+      4:  { name: "مكس خمري", price: 39, fabric: "باربي ملكي", colors: ["خمري", "باتينجاني"] },
+      5:  { name: "مكس كحلي", price: 39, fabric: "باربي ملكي", colors: ["كحلي", "باتينجاني"] },
+      6:  { name: "زر مهجن اسود", price: 36, fabric: "باربي", colors: ["أسود", "باتينجاني"] },
+      7:  { name: "زر مهجن بني", price: 36, fabric: "باربي", colors: ["بني", "باتينجاني"] },
+      8:  { name: "زر مهجن كحلي", price: 36, fabric: "باربي", colors: ["كحلي", "باتينجاني"] },
+      9:  { name: "كلفة الورود", price: 42, fabric: "مخمل وباربي", colors: ["أسود", "خمري", "باتينجاني"] },
+      10: { name: "نص مخمل مع دانتيل", price: 44, fabric: " باربي و مخمل", colors: ["أسود", "باتينجاني"] },
+      11: { name: "عباية نص مخمل نص باربي", price: 43, fabric: "مخمل", colors: ["كحلي", "باتينجاني"] },
+      12: { name: "عباية الزر الذهبي اسود", price: 40, fabric: "مخمل ملكي", colors: ["أسود", "باتينجاني"] },
+      13: { name: "عباية الزر الدهبي بني", price: 40, fabric: "مخمل ملكي", colors: ["بني", "باتينجاني"] },
+      14: { name: "عباية الزر الذهبي كحلي", price: 40, fabric: "مخمل ملكي", colors: ["كحلي", "باتينجاني"] },
+      15: { name: "عباي الزر الذهبي نهدي", price: 42, fabric: "مخمل", colors: ["خمري", "باتينجاني"] },
+      16: { name: "كم ستراس مخمل", price: 45, fabric: "مخمل", colors: ["أسود", "خمري", "باتينجاني"] },
+      17: { name: "كم ستراس شامواه", price: 44, fabric: "شامواه", colors: ["بني", "كحلي", "باتينجاني"] }
+    };
 
     const fabrics = ["كريب ملكي", "مخمل", "باربي", "شامواه", "دانتيل"];
-    const colorPresets = [
-      ["أسود", "كحلي", "بني", "خمري", "باتينجاني"],
-      ["أسود", "باتينجاني"],
-      ["كحلي", "باتينجاني"],
-      ["خمري", "باتينجاني"],
-      ["بني", "باتينجاني"]
-    ];
+    const defaultColors = ["أسود", "كحلي", "بني", "خمري", "باتينجاني"];
 
-    const customProducts = {
-      1:  { name: "مكس بني", price: 38.00, fabric: "كريب ملكي", colors: ["بني", "باتينجاني"] },
-      2:  { name: "مكس اسود", price: 38.00, fabric: "كريب ملكي", colors: ["أسود", "باتينجاني"] },
-      3:  { name: "مكس باتينجاني", price: 39.00, fabric: "كريب ملكي", colors: ["باتينجاني", "أسود"] },
-      4:  { name: "مكس خمري", price: 39.00, fabric: "كريب ملكي", colors: ["خمري", "باتينجاني"] },
-      5:  { name: "مكس كحلي", price: 39.00, fabric: "كريب ملكي", colors: ["كحلي", "باتينجاني"] },
-      6:  { name: "زر مهجن اسود", price: 36.00, fabric: "باربي", colors: ["أسود", "باتينجاني"] },
-      7:  { name: "زر مهجن بني", price: 36.00, fabric: "باربي", colors: ["بني", "باتينجاني"] },
+    const products = Array.from({ length: 50 }, (_, idx) => {
+      const id = idx + 1;
+      const custom = namedAbayas[id] || {};
+      return {
+        id,
+        name: custom.name || `عباية موديل ${id}`, price: custom.price \vert{}\vert{} (34 + (id \% 15)), fabric: custom.fabric \vert{}\vert{} fabrics[idx \% fabrics.length], colors: custom.colors \vert{}\vert{} defaultColors, img: `abaya${id}.jpg`
+      };
+    });
+
+    const drafts = {};
+    let cart = [];
+
+    function setDraft(id, key, val) {
+      drafts[id] = Object.assign({}, drafts[id], { [key]: val });
+    }
+
+    function drawProducts() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const color = document.getElementById("colorFilter").value;
+      const list = products.filter(p => {
+        const okText = !q || p.name.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q) || String(p.id) === q;
+        const okColor = color === "all" || p.colors.includes(color);
+        return okText && okColor;
+      });
+
+      document.getElementById("grid").innerHTML = list.map(p => {
+        const d = drafts[p.id] || {};
+        const chosenColor = d.color && p.colors.includes(d.color) ? d.color : p.colors[0];
+        return `
+          <div class="card">
+            <img loading="lazy" src="${p.img}" alt="${p.name}" onerror="this.style.background='#f2e8e4'" />
+            <div class="row"><strong>${p.name}</strong><span class="price">${p.price.toFixed(2)} د.أ</span></div>
+            <div class="meta">القماش: ${p.fabric} • 3 قطع (عباية + بيسك + شال)</div>
+            <label>الوزن (كغم)</label>
+            <input type="number" min="40" max="180" placeholder="مثال: 65" value="${d.weight \vert{}\vert{} ""}" oninput="setDraft(${p.id}, 'weight', this.value)" />
+            <label>اللون</label>
+            <select onchange="setDraft(${p.id}, 'color', this.value)">
+              ${p.colors.map(c => `<option value="${c}" ${c === chosenColor ? "selected" : ""}>${c}</option>`).join("")}
+            </select>
+            <button onclick="addItem(${p.id})">أضف إلى السلة</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addItem(id) {
+      const p = products.find(x => x.id === id);
+      const d = drafts[id] || {};
+      const weight = String(d.weight || "").trim();
+      if (!weight) return alert("اكتبي الوزن بالكغم أولاً.");
+      const color = d.color && p.colors.includes(d.color) ? d.color : p.colors[0];
+      const found = cart.find(x => x.id === id && x.weight === weight && x.color === color);
+      if (found) found.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, fabric: p.fabric, img: p.img, weight, color, qty: 1 });
+      document.getElementById("cart").classList.add("show");
+      document.getElementById("layout").classList.add("has-cart");
+      drawCart();
+    }
+
+    function removeItem(i) {
+      cart.splice(i, 1);
+      if (!cart.length) {
+        document.getElementById("cart").classList.remove("show");
+        document.getElementById("layout").classList.remove("has-cart");
+      }
+      drawCart();
+    }
+
+    function drawCart() {
+      document.getElementById("cartItems").innerHTML = cart.map((item, i) => `
