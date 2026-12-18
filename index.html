@@ -29,75 +29,6 @@
       overflow-x: hidden;
     }
 
-    /* ===== شاشة انفجار الورود التلقائية (بدون أزرار وبدون صور) ===== */
-    #introHook {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      overflow: hidden;
-      background: radial-gradient(circle at center, #fffaf6 0%, #f2e4de 55%, #e3cec7 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      pointer-events: none;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
-    }
-    #introHook.hidden {
-      opacity: 0;
-      visibility: hidden;
-    }
-    .hook-text-wrap {
-      position: relative;
-      z-index: 5;
-      animation: textPopBurst 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .hook-brand-en {
-      margin: 0;
-      font-size: clamp(28px, 6vw, 48px);
-      font-weight: 900;
-      letter-spacing: 4px;
-      color: #6d2238;
-      direction: ltr;
-      text-shadow: 0 8px 24px rgba(109, 34, 56, 0.18);
-    }
-    .hook-brand-ar {
-      margin-top: 12px;
-      font-size: clamp(16px, 3.5vw, 24px);
-      font-weight: 800;
-      color: #24191e;
-    }
-    @keyframes textPopBurst {
-      0%   { opacity: 0; transform: scale(0.78); filter: blur(5px); }
-      25%  { opacity: 1; transform: scale(1.06); filter: blur(0); }
-      72%  { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1.18); filter: blur(4px); }
-    }
-    .rose-burst {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      z-index: 4;
-      border-radius: 50% 10% 50% 50%;
-      background: radial-gradient(circle at 30% 30%, #ffdde4, #c95f7a);
-      opacity: 0;
-      pointer-events: none;
-      animation: explodeOut var(--dur) cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards;
-    }
-    .rose-burst.gold {
-      background: radial-gradient(circle at 30% 30%, #fff0c2, #c9963a);
-    }
-    .rose-burst.deep {
-      background: radial-gradient(circle at 30% 30%, #e7a0b0, #6d2238);
-    }
-    @keyframes explodeOut {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0deg); }
-      15% { opacity: 0.95; }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot)); }
-    }
-
-    /* ===== تنسيق المتجر ===== */
     .bg-collage {
       position: fixed;
       inset: 0;
@@ -127,8 +58,30 @@
       border-bottom: 1px solid rgba(184, 146, 74, 0.4);
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(6px);
+      overflow: hidden;
+    }
+    .header-roses {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .header-rose {
+      position: absolute;
+      border-radius: 55% 15% 55% 45%;
+      opacity: 0.6;
+      animation: roseFloat 5.5s ease-in-out infinite;
+    }
+    .header-rose.r1 { background: radial-gradient(circle at 30% 30%, #ffd9e2, #c95f7a); }
+    .header-rose.r2 { background: radial-gradient(circle at 30% 30%, #fff0c2, #c9963a); }
+    .header-rose.r3 { background: radial-gradient(circle at 30% 30%, #e7a0b0, #6d2238); }
+    @keyframes roseFloat {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)) scale(1); }
+      50%      { transform: translateY(-7px) rotate(calc(var(--rot, 0deg) + 14deg)) scale(1.07); }
     }
     header h1 {
+      position: relative;
+      z-index: 1;
       margin: 0;
       font-size: 36px;
       font-weight: 900;
@@ -137,6 +90,8 @@
       direction: ltr;
     }
     header .tagline {
+      position: relative;
+      z-index: 1;
       margin-top: 10px;
       color: var(--ink);
       font-size: 20px;
@@ -388,15 +343,6 @@
 </head>
 <body>
 
-  <!-- ===== شاشة انفجار الورود التلقائية ===== -->
-  <div id="introHook" aria-hidden="true">
-    <div id="burstLayer" style="position:absolute;inset:0;pointer-events:none;"></div>
-    <div class="hook-text-wrap">
-      <h1 class="hook-brand-en">MOH AMEN COLLECTIONS</h1>
-      <div class="hook-brand-ar">مجموعة محمد أمين للعبايات العربيه الفاخره</div>
-    </div>
-  </div>
-
   <div class="bg-collage" aria-hidden="true">
     <img src="abaya1.jpg" alt="" onerror="this.style.display='none'" />
     <img src="abaya2.jpg" alt="" onerror="this.style.display='none'" />
@@ -406,6 +352,7 @@
   <div class="bg-overlay" aria-hidden="true"></div>
 
   <header>
+    <div class="header-roses" id="headerRoses" aria-hidden="true"></div>
     <h1>MOH AMEN COLLECTIONS</h1>
     <div class="tagline">مجموعة محمد أمين للعبايات العربيه الفاخره</div>
   </header>
@@ -471,43 +418,6 @@
   </section>
 
   <script>
-    (function initBurstIntro() {
-      const hook = document.getElementById("introHook");
-      const layer = document.getElementById("burstLayer");
-      if (!hook || !layer) return;
-
-      const totalPetals = 55;
-      for (let i = 0; i < totalPetals; i++) {
-        const p = document.createElement("div");
-        const r = Math.random();
-        p.className = "rose-burst" + (r > 0.66 ? " gold" : r > 0.33 ? " deep" : "");
-
-        const size = Math.random() * 18 + 10;
-        const angle = (Math.PI * 2 * i) / totalPetals + (Math.random() * 0.4 - 0.2);
-        const distance = 120 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.48;
-        const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance;
-        const rot = (Math.random() * 720 - 360) + "deg";
-        const dur = (1.5 + Math.random() * 0.9).toFixed(2) + "s";
-        const delay = (0.12 + Math.random() * 0.3).toFixed(2) + "s";
-
-        p.style.width = size + "px";
-        p.style.height = size + "px";
-        p.style.setProperty("--tx", tx + "px");
-        p.style.setProperty("--ty", ty + "px");
-        p.style.setProperty("--rot", rot);
-        p.style.setProperty("--dur", dur);
-        p.style.setProperty("--delay", delay);
-
-        layer.appendChild(p);
-      }
-
-      setTimeout(() => {
-        hook.classList.add("hidden");
-        setTimeout(() => { hook.style.display = "none"; }, 700);
-      }, 2200);
-    })();
-
     const WHATSAPP_NUMBER = "962775197289";
     const SITE_BASE_URL = "https://omariremas4-svg.github.io/velora-boutique/";
     const FIRST_ORDER_BADGE = "عرض أول طلب (يُؤكد على واتساب)";
@@ -525,37 +435,10 @@
     ];
 
     const customProducts = {
-      1: { name: "عباية كريب ملكي", price: 38.00, fabric: "كريب ملكي", colors: ["أسود", "كحلي", "بني", "خمري", "باتينجاني"] },
-      2: { name: "عباية كلوش تطريز ناعم", price: 45.00, fabric: "كريب ملكي", colors: ["أسود", "باتينجاني"] },
-      3: { name: "عباية بشت يومية", price: 32.00, fabric: "باربي", colors: ["أسود", "باتينجاني"] },
-      4: { name: "عباية نواعم مخمل", price: 42.00, fabric: "مخمل", colors: ["خمري", "باتينجاني"] }
-    };
-
-    const products = Array.from({ length: TOTAL_PRODUCTS }, (_, i) => {
-      const id = i + 1;
-      const custom = customProducts[id] || {};
-      return {
-        id,
-        name: custom.name || `عباية موديل ${id}`,
-        price: custom.price || (34 + (id % 15)),
-        fabric: custom.fabric || fabrics[i % fabrics.length],
-        img: custom.img || `abaya${id}.jpg`,
-        pieces: "3 قطع: عباية خارجية + بيسك داخلي + شال هدية",
-        colors: custom.colors || colorPresets[i % colorPresets.length]
-      };
-    });
-
-    const reviews = [
-      { name: "أم ليث - إربد", text: "القماش فخم ومرتب على اللبس والوزن طلع مضبوط جداً." },
-      { name: "رنيم - عمّان", text: "البيسك الداخلي مع العباية والشال الهدية أحلى من الصور." },
-      { name: "دانا - الزرقاء", text: "تعامل راقي وعرض أول مرة لطيف والتوصيل سريع." },
-      { name: "سارة - العقبة", text: "اللون الكحلي ملكي جداً وخياطة الأطراف نظيفة." },
-      { name: "هديل - المفرق", text: "عباية الكريب مريحة وثابتة حتى بعد الغسيل." },
-      { name: "آلاء - جرش", text: "الخمري على الطبيعة أرقى بكثير والتغليف مرتب." },
-      { name: "مريم - مادبا", text: "طلبت للمرة الثانية بنفس المقاس والنتيجة ممتازة." },
-      { name: "نور - السلط", text: "وصلت خلال يومين مثل المكتوب بالضبط." },
-      { name: "بيان - الكرك", text: "قماش المخمل دافئ وناعم بدون أي وبر." },
-      { name: "رؤى - عمّان", text: "أكثر متجر عبايات التزم بالتفاصيل واللون." },
-      { name: "لمى - إربد", text: "البيسك الداخلي مريح جداً وما يشف." },
-      { name: "تسنيم - معان", text: "البني الغامق فخم بشكل غير عادي." },
-      { name: "جنى - عجلون", text: "الشال الهدية متناسق مع
+      1:  { name: "مكس بني", price: 38.00, fabric: "كريب ملكي", colors: ["بني", "باتينجاني"] },
+      2:  { name: "مكس اسود", price: 38.00, fabric: "كريب ملكي", colors: ["أسود", "باتينجاني"] },
+      3:  { name: "مكس باتينجاني", price: 39.00, fabric: "كريب ملكي", colors: ["باتينجاني", "أسود"] },
+      4:  { name: "مكس خمري", price: 39.00, fabric: "كريب ملكي", colors: ["خمري", "باتينجاني"] },
+      5:  { name: "مكس كحلي", price: 39.00, fabric: "كريب ملكي", colors: ["كحلي", "باتينجاني"] },
+      6:  { name: "زر مهجن اسود", price: 36.00, fabric: "باربي", colors: ["أسود", "باتينجاني"] },
+      7:  { name: "زر مهجن بني", price: 36.00, fabric: "باربي", colors: ["بني", "باتينجاني"] },
