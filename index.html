@@ -103,7 +103,7 @@
   <section class="reviews-wrap" id="reviewsSection">
     <div class="reviews-section">
       <h2>آراء الزبائن وصور من الواقع ★</h2>
-      <div class="meta">ارفعي صور الزبائن بأسماء review1.jpg إلى review20.jpg لتظهر في البطاقات مباشرة.</div>
+      <div class="meta">ارفعي صور الزبائن بأسماء review1 إلى review20 (بصيغة .jpeg أو .jpg أو .png) لتظهر تلقائياً.</div>
 
       <div class="feedback-form">
         <div class="feedback-row">
@@ -131,83 +131,4 @@
     const DELIVERY_TEXT="التوصيل خلال يومين (بعد يومين عمل)";
     const names={1:"مكس بني",2:"مكس اسود",3:"مكس باتينجاني",4:"مكس خمري",5:"مكس كحلي",6:"زر مهجن اسود",7:"زر مهجن بني",8:"زر مهجن كحلي",9:"كلفة الورود",10:"نص مخمل مع دانتيل",11:"عباية نص مخمل نص باربي",12:"عباية الزر الذهبي اسود",13:"عباية الزر الدهبي بني",14:"عباية الزر الذهبي كحلي",15:"عباي الزر الذهبي نهدي",16:"كم ستراس مخمل",17:"كم ستراس شامواه"};
     const fabrics=["كريب ملكي","مخمل","باربي","شامواه","دانتيل"], colors=["أسود","كحلي","بني","خمري","باتينجاني"];
-    const products=Array.from({length:50},(_,i)=>({id:i+1,name:names[i+1]||`عباية موديل ${i+1}`,price:FIXED_PRICE,fabric:fabrics[i%fabrics.length],img:`abaya${i+1}.jpg`}));
-    const reviews=[
-      {name:"أم ليث - إربد",rating:"★★★★★",text:"القماش فخم ومرتب على اللبس والوزن طلع مضبوط جداً."},
-      {name:"رنيم - عمّان",rating:"★★★★★",text:"البيسك الداخلي مع العباية والشال الهدية أحلى من الصور."},
-      {name:"دانا - الزرقاء",rating:"★★★★★",text:"تعامل راقي وعرض أول مرة لطيف والتوصيل سريع."},
-      {name:"سارة - العقبة",rating:"★★★★★",text:"اللون الكحلي ملكي جداً وخياطة الأطراف نظيفة."},
-      {name:"هديل - المفرق",rating:"★★★★★",text:"عباية الكريب مريحة وثابتة حتى بعد الغسيل."},
-      {name:"آلاء - جرش",rating:"★★★★★",text:"الخمري على الطبيعة أرقى بكثير والتغليف مرتب."},
-      {name:"مريم - مادبا",rating:"★★★★★",text:"طلبت للمرة الثانية بنفس المقاس والنتيجة ممتازة."},
-      {name:"نور - السلط",rating:"★★★★★",text:"وصلت خلال يومين مثل المكتوب بالضبط."}
-    ];
-    const drafts={}; let cart=[];
-
-    function setDraft(id,k,v){ drafts[id]=Object.assign({},drafts[id],{[k]:v}); }
-
-    function drawProducts(){
-      try{
-        const q=document.getElementById("q").value.trim().toLowerCase(), cf=document.getElementById("colorFilter").value;
-        const list=products.filter(p=>(!q||p.name.toLowerCase().includes(q)||p.fabric.toLowerCase().includes(q)||String(p.id)===q)&&(cf==="all"||p.name.includes(cf)||cf==="أسود"));
-        document.getElementById("grid").innerHTML=list.map(p=>{const d=drafts[p.id]||{};return`<div class="card"><img loading="lazy" src="${p.img}" alt="${p.name}" onerror="this.style.background='#f2e8e4'" /><div class="row"><strong>${p.name}</strong><span class="price">${p.price.toFixed(2)} د.أ</span></div><div class="meta">القماش: ${p.fabric}<br>${PIECES_TEXT}</div><label>الوزن (كغم)</label><input type="number" placeholder="مثال: 65" value="${d.w||""}" oninput="setDraft(${p.id},'w',this.value)" /><label>اللون</label><select onchange="setDraft(${p.id},'c',this.value)">${colors.map(c=>`<option ${d.c===c?"selected":""}>${c}</option>`).join("")}</select><button onclick="addItem(${p.id})">أضف إلى السلة</button></div>`;}).join("");
-      }catch(e){}
-    }
-
-    function drawReviews(){
-      try{
-        document.getElementById("reviewsGrid").innerHTML=reviews.map((r,i)=>`<div class="review-card"><img loading="lazy" src="review${i+1}.jpg" alt="صورة زبونة ${i+1}" onerror="this.style.display='none'" /><div class="review-body"><div class="stars">${r.rating||"★★★★★"}</div><strong>${r.name}</strong><div>${r.text}</div></div></div>`).join("");
-      }catch(e){}
-    }
-
-    function addFeedback(){
-      const name=document.getElementById("fbName").value.trim();
-      const rating=document.getElementById("fbRating").value;
-      const text=document.getElementById("fbText").value.trim();
-      if(!name||!text)return alert("اكتبي الاسم والتعليق أولاً.");
-      reviews.unshift({name,rating,text});
-      document.getElementById("fbName").value="";
-      document.getElementById("fbText").value="";
-      drawReviews();
-    }
-
-    function sendFeedbackWA(){
-      const name=document.getElementById("fbName").value.trim();
-      const rating=document.getElementById("fbRating").value;
-      const text=document.getElementById("fbText").value.trim();
-      if(!name||!text)return alert("اكتبي الاسم والتعليق أولاً.");
-      const msg=["فيدباك جديد - MOH AMEN COLLECTIONS",`الاسم: ${name}`,`التقييم: ${rating}`,`الرأي: ${text}`].join("\n");
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`,"_blank");
-    }
-
-    function addItem(id){const p=products.find(x=>x.id===id),d=drafts[id]||{},w=String(d.w||"").trim();if(!w)return alert("اكتبي الوزن بالكغم أولاً.");const c=d.c||colors[0],f=cart.find(x=>x.id===id&&x.w===w&&x.c===c);if(f)f.qty++;else cart.push({...p,w,c,qty:1});document.getElementById("cart").classList.add("show");document.getElementById("layout").classList.add("has-cart");drawCart();}
-    function removeItem(i){cart.splice(i,1);if(!cart.length){document.getElementById("cart").classList.remove("show");document.getElementById("layout").classList.remove("has-cart");}drawCart();}
-    function drawCart(){document.getElementById("cartItems").innerHTML=cart.map((x,i)=>`<div class="cart-item"><div><strong>${x.name}</strong> × ${x.qty}<br><span class="meta">${x.fabric} | ${x.w} كغم | ${x.c}<br>${PIECES_TEXT}</span></div><button class="btn-del" onclick="removeItem(${i})">حذف</button></div>`).join("");document.getElementById("total").textContent=`${cart.reduce((s,x)=>s+x.price*x.qty,0).toFixed(2)} د.أ`;}
-    function sendWA(){
-      if(!cart.length)return alert("أضيفي عباية إلى السلة أولاً.");
-      const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),area=document.getElementById("area").value.trim();
-      if(!name||!phone||!area)return alert("عبي الاسم والموبايل والعنوان.");
-      const first=document.getElementById("firstOrder").checked,total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-      const lines=cart.map(x=>`• ${x.name} | ${x.fabric} | ${x.w} كغم | ${x.c} | ×${x.qty} | ${(x.price*x.qty).toFixed(2)} د.أ\n  القطع: ${PIECES_TEXT}\n  الصورة: ${SITE_URL}${x.img}`);
-      const msg=[
-        "طلب جديد - MOH AMEN COLLECTIONS",
-        "------------------------",
-        ...lines,
-        `الإجمالي: ${total.toFixed(2)} د.أ`,
-        first?"نوع الطلب: عرض أول طلب (يُؤكد على واتساب)":"نوع الطلب: طلب عادي",
-        `موعد التوصيل: ${DELIVERY_TEXT}`,
-        "المعاينة: في خدمة معاينة وقياس، وفي حال الرفض يتم دفع أجور 3 دنانير للمندوب.",
-        "------------------------",
-        `الاسم: ${name}`,
-        `الموبايل: ${phone}`,
-        `العنوان: ${area}`
-      ].join("\n");
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`,"_blank");
-    }
-
-    (function(){const c=["#e7a0b0","#c9963a","#6d2238","#ffd9e2"],s=[["6%","20%",15],["16%","68%",12],["26%","26%",13],["35%","72%",14],["66%","24%",13],["75%","70%",16],["84%","28%",12],["93%","64%",15]];document.getElementById("roses").innerHTML=s.map(([l,t,z],i)=>`<span class="rose" style="left:${l};top:${t};width:${z}px;height:${z}px;background:${c[i%c.length]};animation-delay:${(i*.3).toFixed(1)}s;"></span>`).join("");})();
-    drawProducts();
-    drawReviews();
-  </script>
-</body>
-</html>
+    const products=Array.from({length:5
