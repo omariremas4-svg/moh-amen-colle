@@ -15,13 +15,15 @@
     header h1, header p { position:relative; z-index:1; margin:0; }
     header h1 { color:var(--accent); font-size:32px; letter-spacing:3px; direction:ltr; }
     header p { margin-top:8px; font-weight:700; font-size:18px; }
-    .bar { max-width:1180px; margin:16px auto 0; padding:0 16px; display:flex; gap:10px; flex-wrap:wrap; }
+    .bar { max-width:1180px; margin:16px auto 0; padding:0 16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .bar-left { display:flex; gap:10px; flex-wrap:wrap; flex:1; }
     .bar input, .bar select { padding:10px 12px; border-radius:10px; border:1px solid #dfd2d6; background:#fff; font-size:14px; min-width:200px; }
-    .layout { max-width:1180px; margin:16px auto 48px; padding:0 16px; display:grid; gap:20px; grid-template-columns:1fr; }
+    .btn-reviews { width:auto; margin:0; padding:10px 18px; border-radius:999px; background:var(--accent); color:#fff; border:0; font-weight:800; cursor:pointer; }
+    .layout { max-width:1180px; margin:16px auto 44px; padding:0 16px; display:grid; gap:20px; grid-template-columns:1fr; }
     .layout.has-cart { grid-template-columns:1.7fr 1fr; }
     @media (max-width:900px) { .layout,.layout.has-cart{grid-template-columns:1fr;} }
     .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
-    .card, .cart { background:var(--card); border:1px solid rgba(184,146,74,.35); border-radius:16px; padding:14px; box-shadow:0 6px 20px rgba(109,34,56,.06); }
+    .card, .cart, .reviews-section { background:var(--card); border:1px solid rgba(184,146,74,.35); border-radius:16px; padding:14px; box-shadow:0 6px 20px rgba(109,34,56,.06); }
     .card img { width:100%; height:230px; object-fit:cover; border-radius:12px; background:var(--soft); display:block; margin-bottom:10px; }
     .row { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
     .price { color:var(--accent); font-weight:800; white-space:nowrap; }
@@ -31,13 +33,19 @@
     button { background:var(--accent); color:#fff; border:0; font-weight:700; cursor:pointer; margin-top:10px; }
     .cart { display:none; align-self:start; position:sticky; top:14px; }
     .cart.show { display:block; }
-    .cart h3 { margin:0 0 10px; color:var(--accent); }
+    .cart h3, .reviews-section h2 { margin:0 0 10px; color:var(--accent); }
     .cart-item { display:flex; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px dashed #e3d6da; font-size:13px; }
     .btn-del { width:auto; margin:0; padding:6px 10px; background:#f2e8eb; color:#4a2d35; font-size:12px; }
     .total { display:flex; justify-content:space-between; font-weight:800; font-size:17px; color:var(--accent); margin:12px 0 8px; }
     .policy { background:#fdf6f0; border:1px solid rgba(184,146,74,.6); border-radius:10px; padding:9px; font-size:12px; font-weight:700; margin:10px 0; }
     .promo { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; margin:10px 0; }
     .promo input { width:auto; margin:0; }
+    .reviews-wrap { max-width:1180px; margin:0 auto 54px; padding:0 16px; }
+    .reviews-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin-top:12px; }
+    .review-card { background:#fff; border-radius:14px; overflow:hidden; border:1px solid #e6d8dc; }
+    .review-card img { width:100%; height:185px; object-fit:cover; background:var(--soft); display:block; }
+    .review-body { padding:11px; font-size:12.5px; line-height:1.5; }
+    .stars { color:#c99222; font-size:13px; margin-bottom:4px; }
   </style>
 </head>
 <body>
@@ -46,17 +54,22 @@
     <h1>MOH AMEN COLLECTIONS</h1>
     <p>مجموعة محمد أمين للعبايات العربية الفاخرة</p>
   </header>
+
   <div class="bar">
-    <input id="q" type="search" placeholder="ابحثي عن موديل أو قماش..." oninput="drawProducts()" />
-    <select id="colorFilter" onchange="drawProducts()">
-      <option value="all">كل الألوان</option>
-      <option value="أسود">أسود</option>
-      <option value="كحلي">كحلي</option>
-      <option value="بني">بني</option>
-      <option value="خمري">خمري</option>
-      <option value="باتينجاني">باتينجاني</option>
-    </select>
+    <div class="bar-left">
+      <input id="q" type="search" placeholder="ابحثي عن موديل أو قماش..." oninput="drawProducts()" />
+      <select id="colorFilter" onchange="drawProducts()">
+        <option value="all">كل الألوان</option>
+        <option value="أسود">أسود</option>
+        <option value="كحلي">كحلي</option>
+        <option value="بني">بني</option>
+        <option value="خمري">خمري</option>
+        <option value="باتينجاني">باتينجاني</option>
+      </select>
+    </div>
+    <button class="btn-reviews" onclick="document.getElementById('reviewsSection').scrollIntoView({behavior:'smooth'})">آراء الزبائن (20) ★</button>
   </div>
+
   <main class="layout" id="layout">
     <section class="grid" id="grid"></section>
     <aside class="cart" id="cart">
@@ -71,24 +84,22 @@
       <button onclick="sendWA()">إرسال الطلب عبر واتساب</button>
     </aside>
   </main>
+
+  <section class="reviews-wrap" id="reviewsSection">
+    <div class="reviews-section">
+      <h2>آراء الزبائن وصور من الواقع ★</h2>
+      <div class="meta">ارفعي صور الزبائن بأسماء review1.jpg إلى review20.jpg لتظهر في البطاقات مباشرة.</div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
   <script>
-    const WA_PHONE="962775197289", SITE_URL="https://omariremas4-svg.github.io/moh-amen-colle/";
+    const WA_PHONE="962775197289", SITE_URL="https://omariremas4-svg.github.io/moh-amen-colle/", FIXED_PRICE=28;
     const names={1:"مكس بني",2:"مكس اسود",3:"مكس باتينجاني",4:"مكس خمري",5:"مكس كحلي",6:"زر مهجن اسود",7:"زر مهجن بني",8:"زر مهجن كحلي",9:"كلفة الورود",10:"نص مخمل مع دانتيل",11:"عباية نص مخمل نص باربي",12:"عباية الزر الذهبي اسود",13:"عباية الزر الدهبي بني",14:"عباية الزر الذهبي كحلي",15:"عباي الزر الذهبي نهدي",16:"كم ستراس مخمل",17:"كم ستراس شامواه"};
     const fabrics=["كريب ملكي","مخمل","باربي","شامواه","دانتيل"], colors=["أسود","كحلي","بني","خمري","باتينجاني"];
-    const products=Array.from({length:50},(_,i)=>({id:i+1,name:names[i+1]||`عباية موديل ${i+1}`,price:names[i+1]?38+(i%8):34+(i%15),fabric:fabrics[i%fabrics.length],img:`abaya${i+1}.jpg`}));
-    const drafts={}; let cart=[];
-    function setDraft(id,k,v){ drafts[id]=Object.assign({},drafts[id],{[k]:v}); }
-    function drawProducts(){
-      const q=document.getElementById("q").value.trim().toLowerCase(), cf=document.getElementById("colorFilter").value;
-      const list=products.filter(p=>(!q||p.name.toLowerCase().includes(q)||p.fabric.toLowerCase().includes(q)||String(p.id)===q)&&(cf==="all"||p.name.includes(cf)||cf==="أسود"));
-      document.getElementById("grid").innerHTML=list.map(p=>{const d=drafts[p.id]||{};return`<div class="card"><img loading="lazy" src="${p.img}" alt="${p.name}" onerror="this.style.background='#f2e8e4'" /><div class="row"><strong>${p.name}</strong><span class="price">${p.price.toFixed(2)} د.أ</span></div><div class="meta">القماش: ${p.fabric} • 3 قطع</div><label>الوزن (كغم)</label><input type="number" placeholder="مثال: 65" value="${d.w||""}" oninput="setDraft(${p.id},'w',this.value)" /><label>اللون</label><select onchange="setDraft(${p.id},'c',this.value)">${colors.map(c=>`<option ${d.c===c?"selected":""}>${c}</option>`).join("")}</select><button onclick="addItem(${p.id})">أضف إلى السلة</button></div>`;}).join("");
-    }
-    function addItem(id){const p=products.find(x=>x.id===id),d=drafts[id]||{},w=String(d.w||"").trim();if(!w)return alert("اكتبي الوزن بالكغم أولاً.");const c=d.c||colors[0],f=cart.find(x=>x.id===id&&x.w===w&&x.c===c);if(f)f.qty++;else cart.push({...p,w,c,qty:1});document.getElementById("cart").classList.add("show");document.getElementById("layout").classList.add("has-cart");drawCart();}
-    function removeItem(i){cart.splice(i,1);if(!cart.length){document.getElementById("cart").classList.remove("show");document.getElementById("layout").classList.remove("has-cart");}drawCart();}
-    function drawCart(){document.getElementById("cartItems").innerHTML=cart.map((x,i)=>`<div class="cart-item"><div><strong>${x.name}</strong> × ${x.qty}<br><span class="meta">${x.fabric} | ${x.w} كغم | ${x.c}</span></div><button class="btn-del" onclick="removeItem(${i})">حذف</button></div>`).join("");document.getElementById("total").textContent=`${cart.reduce((s,x)=>s+x.price*x.qty,0).toFixed(2)} د.أ`;}
-    function sendWA(){if(!cart.length)return alert("أضيفي عباية إلى السلة أولاً.");const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),area=document.getElementById("area").value.trim();if(!name||!phone||!area)return alert("عبي الاسم والموبايل والعنوان.");const first=document.getElementById("firstOrder").checked,total=cart.reduce((s,x)=>s+x.price*x.qty,0);const msg=["طلب جديد - MOH AMEN COLLECTIONS",...cart.map(x=>`• ${x.name} | ${x.fabric} | ${x.w} كغم | ${x.c} | ×${x.qty} | ${SITE_URL}${x.img}`),`الإجمالي: ${total.toFixed(2)} د.أ`,first?"عرض أول طلب (يُؤكد على واتساب)":"طلب عادي","في خدمة معاينة وقياس، وفي حال الرفض يتم دفع أجور 3 دنانير للمندوب.",`الاسم: ${name}`,`الموبايل: ${phone}`,`العنوان: ${area}`].join("\n");window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`,"_blank");}
-    (function(){const c=["#e7a0b0","#c9963a","#6d2238","#ffd9e2"],s=[["6%","20%",15],["16%","68%",12],["26%","26%",13],["35%","72%",14],["66%","24%",13],["75%","70%",16],["84%","28%",12],["93%","64%",15]];document.getElementById("roses").innerHTML=s.map(([l,t,z],i)=>`<span class="rose" style="left:${l};top:${t};width:${z}px;height:${z}px;background:${c[i%c.length]};animation-delay:${(i*.3).toFixed(1)}s;"></span>`).join("");})();
-    drawProducts();
-  </script>
-</body>
-</html>
+    const products=Array.from({length:50},(_,i)=>({id:i+1,name:names[i+1]||`عباية موديل ${i+1}`,price:FIXED_PRICE,fabric:fabrics[i%fabrics.length],img:`abaya${i+1}.jpg`}));
+    const reviews=[
+      {name:"أم ليث - إربد",text:"القماش فخم ومرتب على اللبس والوزن طلع مضبوط جداً."},
+      {name:"رنيم - عمّان",text:"البيسك الداخلي مع العباية والشال الهدية أحلى من الصور."},
+      {name:"دانا - الزرقاء",text:"تعامل راقي وعرض أول مرة لطيف والتوصيل سريع."},
+      {name:"سارة - العقبة",text
